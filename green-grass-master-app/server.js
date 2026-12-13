@@ -4,58 +4,94 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const OpenAI = require('openai');
+const { GoogleGenAI } = require('@google/genai');
 const rateLimit = require('express-rate-limit');
 
 const app = express();
 app.set('trust proxy', 1);
 app.use((req, res, next) => {
     console.log('Incoming request:', req.method, req.url);
-      next();
-      });
+          next();
+                });
 
 
-app.use(cors());
-app.use(express.json({ limit: '15mb' }));
-app.use('/api/', rateLimit({
-      windowMs: 15 * 60 * 1000,
-        max: 10,
-          message: { error: 'Too many requests. Please try again later.' },
-          }));
+                app.use(cors());
+                app.use(express.json({ limit: '15mb' }));
+                app.use('/api/', rateLimit({
+                      windowMs: 15 * 60 * 1000,
+                              max: 10,
+                                        message: { error: 'Too many requests. Please try again later.' },
+                                                  }));
 
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-  });
+                                                  const openai = new OpenAI({
+                                                    apiKey: process.env.OPENAI_API_KEY,
+                                                      });
+                                                      const gemini = new GoogleGenAI({
+                                                          apiKey: process.env.GEMINI_API_KEY,
+                                                          });
 
-  async function analyseImage(imageBase64, mimeType, instructions) {
-    if (!imageBase64 || !mimeType) {
-        throw new Error('An image and image type are required.');
-          }
+                                                    async function analyseImage(imageBase64, mimeType, instructions) {
+                                                        if (!imageBase64 || !mimeType) {
+                                                            throw new Error('An image and image type are required.');
+                                                              }
 
-            if (!['image/jpeg', 'image/png', 'image/webp'].includes(mimeType)) {
-                throw new Error('Please upload a JPEG, PNG, or WEBP image.');
-                  }
+                                                                if (!['image/jpeg', 'image/png', 'image/webp'].includes(mimeType)) {
+                                                                    throw new Error('Please upload a JPEG, PNG, or WEBP image.');
+                                                                      }
 
-                    const response = await openai.responses.create({
-                        model: 'gpt-4.1-mini',
-                            input: [{
-                                  role: 'user',
-                                        content: [
-                                                {
-                                                          type: 'input_text',
-                                                                    text: instructions,
-                                                                            },
-                                                                                    {
-                                                                                              type: 'input_image',
-                                                                                                        image_url: `data:${mimeType};base64,${imageBase64}`,
-                                                                                                                },
-                                                                                                                      ],
-                                                                                                                          }],
-                                                                                                                            });
+                                                                        // Try Gemini first
+                                                                          if (process.env.GEMINI_API_KEY) {
+                                                                              try {
+                                                                                    const response = await gemini.models.generateContent({
+                                                                                            model: 'gemini-3.5-flash-lite',
+                                                                                                    contents: [{
+                                                                                                              role: 'user',
+                                                                                                                        parts: [
+                                                                                                                                    { text: instructions },
+                                                                                                                                                {
+                                                                                                                                                              inlineData: {
+                                                                                                                                                                              mimeType,
+                                                                                                                                                                                              data: imageBase64,
+                                                                                                                                                                                                            },
+                                                                                                                                                                                                                        },
+                                                                                                                                                                                                                                  ],
+                                                                                                                                                                                                                                          }],
+                                                                                                                                                                                                                                                });
 
-                                                                                                                              return response.output_text;
-                                                                                                                              }
+                                                                                                                                                                                                                                                      const result = response.text;
 
+                                                                                                                                                                                                                                                            if (result) {
+                                                                                                                                                                                                                                                                    console.log('Plant analysis completed using Gemini.');
+                                                                                                                                                                                                                                                                            return result;
+                                                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                                                      } catch (error) {
+                                                                                                                                                                                                                                                                                            console.error('Gemini failed:', error.message);
+                                                                                                                                                                                                                                                                                            console.log('Gemini API key loaded:', !!process.env.GEMINI_API_KEY);
+                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                                                                                    // Use OpenAI as the paid fallback
+                                                                                                                                                                                                                                                                                                      if (process.env.OPENAI_API_KEY) {
+                                                                                                                                                                                                                                                                                                          const response = await openai.responses.create({
+                                                                                                                                                                                                                                                                                                                model: 'gpt-4.1-mini',
+                                                                                                                                                                                                                                                                                                                      input: [{
+                                                                                                                                                                                                                                                                                                                              role: 'user',
+                                                                                                                                                                                                                                                                                                                                      content: [
+                                                                                                                                                                                                                                                                                                                                                { type: 'input_text', text: instructions },
+                                                                                                                                                                                                                                                                                                                                                          {
+                                                                                                                                                                                                                                                                                                                                                                      type: 'input_image',
+                                                                                                                                                                                                                                                                                                                                                                                  image_url: `data:${mimeType};base64,${imageBase64}`,
+                                                                                                                                                                                                                                                                                                                                                                                            },
+                                                                                                                                                                                                                                                                                                                                                                                                    ],
+                                                                                                                                                                                                                                                                                                                                                                                                          }],
+                                                                                                                                                                                                                                                                                                                                                                                                              });
+
+                                                                                                                                                                                                                                                                                                                                                                                                                  return response.output_text;
+                                                                                                                                                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                                                                                                                                                      throw new Error('No AI service is currently available.');
+                                                                                                                                                                                                                                                                                                                                                                                                                  }
                                                                                                                               app.get('/', (req, res) => {
                                                                                                                                 res.json({ message: 'Green Grass Master AI server is running.' });
                                                                                                                                 });
@@ -105,12 +141,12 @@ const openai = new OpenAI({
                                                                                                                                                                                                                                           res.status(500).json({
                                                                                                                                                                                                                                             success: false,
                                                                                                                                                                                                                                               error: error.message || 'Plant identification failed.',
-                                                                                                                                                                                                                                                    });   
+                                                                                                                                                                                                                                                    });
                                                                                                                                                                                                                                                          }
-                                                                                                                                                                                                                                                         
+
                                                                                                                                                                                                                                                             })
-                                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                                
+
+
 
                                                                                                                                                                                                                                                                 const PORT = process.env.PORT || 3001;
 

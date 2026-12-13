@@ -1,5 +1,8 @@
 
 import React, { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FileSystem from 'expo-file-system/legacy';
+
 import {
   View,
     Text,
@@ -13,7 +16,37 @@ import {
 
               export default function DiseaseDetector({ onBack }) {
                 const [photo, setPhoto] = useState(null);
+                const [loading, setLoading] = useState(false);
+                const [result, setResult] = useState('');
                   const [report, setReport] = useState(null);
+                  const saveDiagnosis = async (diagnosisReport, photoUri) => {
+                      try {
+                          const storageKey = '@green_grass_diagnosis_history';
+
+                              const existingRecords = await AsyncStorage.getItem(storageKey);
+                                  const history = existingRecords ? JSON.parse(existingRecords) : [];
+
+                                      const newRecord = {
+                                            id: Date.now().toString(),
+                                                  date: new Date().toISOString(),
+                                                        report: diagnosisReport,
+                                                              photo: photoUri,
+                                                                  };
+
+                                                                      await AsyncStorage.setItem(
+                                                                            storageKey,
+                                                                                  JSON.stringify([newRecord, ...history])
+                                                                                      );
+
+                                                                                          console.log('Diagnosis saved successfully');
+                                                                                            } catch (error) {
+                                                                                                console.error('Could not save diagnosis:', error);
+                                                                                                    Alert.alert(
+                                                                                                          'Save warning',
+                                                                                                                'Your diagnosis is complete, but the history record could not be saved.'
+                                                                                                                    );
+                                                                                                                      }
+                                                                                                                      };
 
                     const choosePhoto = async (camera = false) => {
                         try {
@@ -48,17 +81,89 @@ import {
                                                                                                                                                                                                           }
                                                                                                                                                                                                             };
 
-                                                                                                                                                                                                              const analysePlant = () => {
-                                                                                                                                                                                                                  if (!photo) {
-                                                                                                                                                                                                                        Alert.alert('Choose a photo', 'Please photograph or upload an affected plant first.');
-                                                                                                                                                                                                                              return;
-                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                              
+                                                                                                                                                                                                            const analysePlant = async () => {
+                                                                                                                                                                                                              console.log('DISEASE ANALYSIS BUTTON PRESSED');
 
-                                                                                                                                                                                                                                      Alert.alert(
-                                                                                                                                                                                                                                            'Photo received',
-                                                                                                                                                                                                                                                  'Your plant photo is ready. AI disease analysis will be connected in the next development stage.'
-                                                                                                                                                                                                                                                      );
-                                                                                                                                                                                                                                                        };
+                                                                                                                                                                                                                if (!photo) {
+                                                                                                                                                                                                                    Alert.alert(
+                                                                                                                                                                                                                          'No photo',
+                                                                                                                                                                                                                                'Please take or choose a plant photo first.'
+                                                                                                                                                                                                                                    );
+                                                                                                                                                                                                                                        return;
+                                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                                            setLoading(true);
+                                                                                                                                                                                                                                              setResult('');
+                                                                                                                                                                                                                                                setReport('');
+
+                                                                                                                                                                                                                                                  console.log('Photo selected:', photo);
+
+                                                                                                                                                                                                                                                    try {
+                                                                                                                                                                                                                                                        const imageBase64 = await FileSystem.readAsStringAsync(photo, {
+                                                                                                                                                                                                                                                              encoding: FileSystem.EncodingType.Base64,
+                                                                                                                                                                                                                                                                  });
+
+                                                                                                                                                                                                                                                                      console.log('Photo converted to Base64 successfully');
+
+                                                                                                                                                                                                                                                                          const response = await fetch(
+                                                                                                                                                                                                                                                                                'https://didactic-waffle-gxp6gv79p4pjcwp45-3001.app.github.dev/api/analyze-disease',
+                                                                                                                                                                                                                                                                                      {
+                                                                                                                                                                                                                                                                                              method: 'POST',
+                                                                                                                                                                                                                                                                                                      headers: {
+                                                                                                                                                                                                                                                                                                                'Content-Type': 'application/json',
+                                                                                                                                                                                                                                                                                                                        },
+                                                                                                                                                                                                                                                                                                                                body: JSON.stringify({
+                                                                                                                                                                                                                                                                                                                                          imageBase64: imageBase64,
+                                                                                                                                                                                                                                                                                                                                                    mimeType: 'image/jpeg',
+                                                                                                                                                                                                                                                                                                                                                              language: 'English',
+                                                                                                                                                                                                                                                                                                                                                                      }),
+                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                );
+
+                                                                                                                                                                                                                                                                                                                                                                                    console.log('Server response status:', response.status);
+
+                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                    const responseText = await response.text();
+
+                                                                                                                                                                                                                                                                                                                                                                                    console.log('RAW SERVER RESPONSE:', responseText);
+
+                                                                                                                                                                                                                                                                                                                                                                                    let data;
+
+                                                                                                                                                                                                                                                                                                                                                                                    try {
+                                                                                                                                                                                                                                                                                                                                                                                      data = JSON.parse(responseText);
+                                                                                                                                                                                                                                                                                                                                                                                      } catch {
+                                                                                                                                                                                                                                                                                                                                                                                        throw new Error(
+                                                                                                                                                                                                                                                                                                                                                                                            `Server returned status ${response.status}: ${responseText || 'Empty response'}`
+                                                                                                                                                                                                                                                                                                                                                                                              );
+                                                                                                                                                                                                                                                                                                                                                                                              }
+
+                                                                                                                                                                                                                                                                                                                                                                                              if (!response.ok || !data.success) {
+                                                                                                                                                                                                                                                                                                                                                                                                throw new Error(data.error || 'Disease analysis failed.');
+                                                                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                                                                
+
+                                                                                                                                                                                                                                                                                                                                                                                                setResult(data.result);
+                                                                                                                                                                                                                                                                                                                                                                                                setReport(data.result);
+
+                                                                                                                                                                                                                                                                                                                                                                                                // Automatically save the diagnosis to history
+                                                                                                                                                                                                                                                                                                                                                                                                await saveDiagnosis(data.result, photo);
+
+                                                                                                                                                                                                                                                                                                                                                                                                console.log('Disease analysis completed successfully');          
+
+                                                                                                                                                                                                                                                                                                                                                                                                                    } catch (error) {
+                                                                                                                                                                                                                                                                                                                                                                                                                        console.error('Disease detector error:', error);
+
+                                                                                                                                                                                                                                                                                                                                                                                                                            Alert.alert(
+                                                                                                                                                                                                                                                                                                                                                                                                                                  'Analysis failed',
+                                                                                                                                                                                                                                                                                                                                                                                                                                        error.message || 'Please try again.'
+                                                                                                                                                                                                                                                                                                                                                                                                                                            );
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                              } finally {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                  setLoading(false);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    };
+
 
                                                                                                                                                                                                                                                           return (
                                                                                                                                                                                                                                                               <ScrollView style={styles.container} contentContainerStyle={styles.content}>

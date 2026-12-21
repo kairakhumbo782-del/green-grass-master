@@ -94,6 +94,28 @@ import {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                               }
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   setResult(data.result);
+                                                                                                                                                                                                  // Save successful plant identification
+try {
+  const savedRecords = await AsyncStorage.getItem(
+    '@plant_scanner_history'
+  );
+
+  const records = savedRecords ? JSON.parse(savedRecords) : [];
+
+  const newRecord = {
+    id: Date.now().toString(),
+    date: new Date().toISOString(),
+    photo: photo.uri,
+    report: data.result,
+  };
+
+  await AsyncStorage.setItem(
+    '@plant_scanner_history',
+    JSON.stringify([newRecord, ...records])
+  );
+} catch (storageError) {
+  console.error('Could not save plant scanner history:', storageError);
+}
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     } catch (error) {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         console.error('Plant scanner error:', error);
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             setResult('');

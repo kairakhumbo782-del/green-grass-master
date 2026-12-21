@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import PlantScannerReport from './PlantScannerReport';
 import {
   View,
       Text,

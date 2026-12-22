@@ -17,11 +17,57 @@ import {
                             };
                 
                                 import { StatusBar } from 'expo-status-bar';
-                                              
-                                                                                                                                                                                                                                                                                                                                                                                     setLoading(false);
-                                                                                        return;
-                                                                                              }
 
+export default function App() {
+  const [city, setCity] = useState('Lilongwe');
+  const [weather, setWeather] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [height, setHeight] = useState('');
+  const [records, setRecords] = useState([]);
+
+  const [showPlantLibrary, setShowPlantLibrary] = useState(false);
+  const [showPlantScanner, setShowPlantScanner] = useState(false);
+  const [showDiseaseDetector, setShowDiseaseDetector] = useState(false);
+  const [showDiagnosisHistory, setShowDiagnosisHistory] = useState(false);
+  const [showPlantScannerHistory, setShowPlantScannerHistory] = useState(false);
+
+  const hour = new Date().getHours();
+
+  let backgroundKey = 'cloudy';
+
+  if (weather) {
+    if (
+      weather.rain > 0 ||
+      [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(weather.code)
+    ) {
+      backgroundKey = 'rainy';
+    } else if (hour >= 5 && hour < 9) {
+      backgroundKey = 'morning';
+    } else if ([0, 1].includes(weather.code)) {
+      backgroundKey = 'sunny';
+    }
+  } else if (hour >= 5 && hour < 9) {
+    backgroundKey = 'morning';
+  }
+
+  async function getWeather() {
+    if (!city.trim()) return;
+
+    setLoading(true);
+    setWeather(null);
+
+    try {
+      const geo = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`
+      );
+
+      const geoData = await geo.json();
+
+      if (!geoData.results || geoData.results.length === 0) {
+        alert('City not found.');
+        setLoading(false);
+        return;
+      }
                                                                                                     const place = geoData.results[0];
                                                                                                           const response = await fetch(
                                                                                                                   `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,precipitation,weather_code&daily=precipitation_probability_max&timezone=auto`

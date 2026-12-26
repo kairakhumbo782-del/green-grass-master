@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import PlantScannerReport from './PlantScannerReport';
 import {
   View,
@@ -168,9 +169,15 @@ try {
                                                                                                                                                                                                                                                                                                                                                                                   <Text style={styles.buttonText}>🖼️ Choose from Gallery</Text>
                                                                                                                                                                                                                                                                                                                                                                                         </TouchableOpacity>
 
-                                                                                                                                                                                                                                                                                                                                                                                              <TouchableOpacity style={styles.identifyButton} onPress={identifyPlant}>
-                                                                                                                                                                                                                                                                                                                                                                                                      <Text style={styles.identifyText}>🔍 Identify Plant</Text>
-                                                                                                                                                                                                                                                                                                                                                                                                            </TouchableOpacity>
+                                                                                                                                                                                                                                                                                                                                                                                              <TouchableOpacity
+  style={[styles.identifyButton, loading && { opacity: 0.7 }]}
+  onPress={identifyPlant}
+  disabled={loading}
+>
+  <Text style={styles.identifyText}>
+    {loading ? '⏳ Identifying Plant...' : '🔍 Identify Plant'}
+  </Text>
+</TouchableOpacity>
 {result && (
   <PlantScannerReport reportMarkdown={result} />
 )}

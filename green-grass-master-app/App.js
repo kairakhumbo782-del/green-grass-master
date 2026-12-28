@@ -182,22 +182,37 @@ export default function App() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.headerRow}>
-            <TouchableOpacity
-              style={styles.headerIcon}
-              onPress={() => setShowPlantScanner(true)}
-            >
-              <Image
-                source={require('./assets/plant_scanner_icon.png')}
-                style={styles.scannerIcon}
-              />
-            </TouchableOpacity>
+  <TouchableOpacity
+    style={styles.headerSide}
+    onPress={() => setShowPlantScanner(true)}
+  >
+    <Image
+      source={require('./assets/plant_scanner_icon.png')}
+      style={styles.sideIcon}
+    />
+    <Text style={styles.headerLabel}>Plant Scanner</Text>
+  </TouchableOpacity>
 
-            <View style={styles.headerText}>
-              <Text style={styles.title}>PLANT MASTER</Text>
-              <Text style={styles.subtitle}>GROW HEALTHY. GROW SMART.</Text>
-            </View>
-          </View>
+  <View style={styles.headerCenter}>
+    <Image
+      source={require('./assets/icon.png')}
+      style={styles.logo}
+    />
+    <Text style={styles.title}>PLANT MASTER</Text>
+    <Text style={styles.subtitle}>GROW HEALTHY. GROW SMART.</Text>
+  </View>
 
+  <TouchableOpacity
+    style={styles.headerSide}
+    onPress={() => setShowDiseaseDetector(true)}
+  >
+    <Image
+      source={require('./assets/disease_detector_icon.png')}
+      style={styles.sideIcon}
+    />
+    <Text style={styles.headerLabel}>Disease Detector</Text>
+  </TouchableOpacity>
+</View>
           <Text style={styles.tagline}>
             Your intelligent plant and lawn care companion
           </Text>
@@ -346,6 +361,7 @@ export default function App() {
             Plant Master - Helping you grow better.
           </Text>
         </ScrollView>
+              <Text style={styles.watermark}>@sagacious</Text>
       </View>
     </ImageBackground>
   );
@@ -367,25 +383,43 @@ const styles = StyleSheet.create({
   },
 
   headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 20,
-  },
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  marginTop: 20,
+  marginBottom: 10,
+},
 
-  headerIcon: {
-    marginRight: 12,
-  },
+headerSide: {
+  width: 75,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
 
-  scannerIcon: {
-    width: 50,
-    height: 50,
-    resizeMode: 'contain',
-  },
+sideIcon: {
+  width: 52,
+  height: 52,
+  resizeMode: 'contain',
+},
 
-  headerText: {
-    alignItems: 'center',
-  },
+headerLabel: {
+  color: '#ffffff',
+  fontSize: 10,
+  textAlign: 'center',
+  marginTop: 5,
+},
+
+headerCenter: {
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+
+logo: {
+  width: 65,
+  height: 65,
+  resizeMode: 'contain',
+},
 
   title: {
     color: '#ffffff',
@@ -571,6 +605,15 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 19,
   },
+  watermark: {
+  position: 'absolute',
+  bottom: 8,
+  alignSelf: 'center',
+  color: '#ffffff',
+  opacity: 0.45,
+  fontSize: 12,
+  letterSpacing: 1,
+},
 
   footer: {
     color: '#ffffff',

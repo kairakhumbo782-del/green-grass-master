@@ -36,9 +36,12 @@ import {
 
                                                                                         return (
                                                                                             <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-                                                                                                  <TouchableOpacity onPress={onBack}>
-                                                                                                          <Text style={styles.back}>← Back to Home</Text>
-                                                                                                                </TouchableOpacity>
+                                                                                                  <TouchableOpacity
+  onPress={onBack}
+  style={styles.backButton}
+>
+  <Text style={styles.backIcon}>‹</Text>
+</TouchableOpacity>
 
                                                                                                                       <Text style={styles.title}>📋 Plant Diagnosis History</Text>
                                                                                                                             <Text style={styles.subtitle}>
@@ -150,6 +153,22 @@ import {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               fontWeight: 'bold',
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   marginBottom: 8,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     },
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      backButton: {
+  width: 42,
+  height: 42,
+  borderRadius: 21,
+  backgroundColor: '#1b4930',
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginBottom: 15,
+},
+
+backIcon: {
+  color: '#ffffff',
+  fontSize: 34,
+  lineHeight: 38,
+  fontWeight: 'bold',
+},
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       report: {
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           color: '#d4ead5',
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               fontSize: 14,

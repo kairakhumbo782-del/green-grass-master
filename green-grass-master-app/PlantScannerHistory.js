@@ -39,9 +39,12 @@ export default function PlantScannerHistory({ onBack }) {
       style={styles.container}
       contentContainerStyle={styles.content}
     >
-      <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>← Back to Home</Text>
-      </TouchableOpacity>
+      <TouchableOpacity
+  onPress={onBack}
+  style={styles.backButton}
+>
+  <Text style={styles.backIcon}>‹</Text>
+</TouchableOpacity>
 
       <Text style={styles.title}>🌿 Plant Scanner History</Text>
 
@@ -136,6 +139,22 @@ const styles = StyleSheet.create({
     fontSize: 13,
     marginBottom: 12,
   },
+  backButton: {
+  width: 42,
+  height: 42,
+  borderRadius: 21,
+  backgroundColor: '#1b4930',
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginBottom: 15,
+},
+
+backIcon: {
+  color: '#ffffff',
+  fontSize: 34,
+  lineHeight: 38,
+  fontWeight: 'bold',
+},
   photo: {
     width: '100%',
     height: 190,

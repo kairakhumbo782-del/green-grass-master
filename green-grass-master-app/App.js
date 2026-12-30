@@ -26,7 +26,9 @@ const backgrounds = {
   rainy: require('./assets/backgrounds/rainy.jpg'),
   cloudy: require('./assets/backgrounds/cloudy.jpg'),
   morning: require('./assets/backgrounds/morning.jpg'),
-};
+  evening: require('./assets/backgrounds/evening.jpg'),
+  night: require('./assets/backgrounds/night.jpg'),
+ };
 
 export default function App() {
   const [city, setCity] = useState('Lilongwe');
@@ -51,12 +53,21 @@ export default function App() {
       [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(weather.code)
     ) {
       backgroundKey = 'rainy';
-    } else if (hour >= 5 && hour < 9) {
+      } else if (hour >= 19 || hour < 5) {
+      backgroundKey = 'night';
+      } else if (hour >= 17 && hour < 19) {
+      backgroundKey = 'evening';
+      } else if (hour >= 5 && hour < 9) {
       backgroundKey = 'morning';
     } else if ([0, 1].includes(weather.code)) {
       backgroundKey = 'sunny';
     }
-  } else if (hour >= 5 && hour < 9) {
+    
+    } else if (hour >= 19 || hour < 5) {
+    backgroundKey = 'night';
+    } else if (hour >= 17 && hour < 19) {
+    backgroundKey = 'evening';
+    } else if (hour >= 5 && hour < 9) {
     backgroundKey = 'morning';
   }
 

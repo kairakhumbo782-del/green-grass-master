@@ -195,7 +195,7 @@ export default function App() {
 
   <View style={styles.headerCenter}>
     <Image
-      source={require('./assets/icon.png')}
+      source={require('./assets/plant-master-logo.png')}
       style={styles.logo}
     />
     <Text style={styles.title}>PLANT MASTER</Text>

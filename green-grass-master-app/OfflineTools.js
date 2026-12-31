@@ -5,6 +5,7 @@ import PlantingCalendar from './PlantingCalendar';
 import WateringGuide from './WateringGuide';
 import FarmingCalculator from './FarmingCalculator';
 import OfflinePlantLibrary from './OfflinePlantLibrary';
+import OfflineDiseaseGuide from './OfflineDiseaseGuide';
 import {
   View,
   Text,
@@ -20,6 +21,7 @@ export default function OfflineTools({ onBack }) {
   const [showWateringGuide, setShowWateringGuide] = useState(false);
   const [showFarmingCalculator, setShowFarmingCalculator] = useState(false);
   const [showOfflinePlantLibrary, setShowOfflinePlantLibrary] = useState(false);
+  const [showOfflineDiseaseGuide, setShowOfflineDiseaseGuide] = useState(false);
 
 if (showPesticideGuide) {
   return (
@@ -55,6 +57,13 @@ if (showPesticideGuide) {
       onBack={() => setShowOfflinePlantLibrary(false)}
     />
   );
+  }
+   if (showOfflineDiseaseGuide) {
+  return (
+    <OfflineDiseaseGuide
+      onBack={() => setShowOfflineDiseaseGuide(false)}
+    />
+  );
 }
 
   const tools = [
@@ -66,6 +75,7 @@ if (showPesticideGuide) {
     {
       title: '🦠 Plant Diseases and Treatments',
       description: 'Learn about common plant diseases, symptoms and management.',
+      action: 'offline-disease-guide',
     },
     {
       title: '📅 Malawi Planting Calendar',
@@ -142,8 +152,8 @@ if (showPesticideGuide) {
   } else if (tool.action === 'offline-plant-library') {
   setShowOfflinePlantLibrary(true);
 
-  } else if (tool.action === 'plant-diseases') {
-    setShowPlantDiseases(true);
+  } else if (tool.action === 'offline-disease-guide') {
+  setShowOfflineDiseaseGuide(true);
 
   } else {
     setSelectedTool(tool.title);

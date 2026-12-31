@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import PesticideGuide from './PesticideGuide';
+import PlantingCalendar from './PlantingCalendar';
 import {
   View,
   Text,

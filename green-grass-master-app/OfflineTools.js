@@ -4,6 +4,7 @@ import PesticideGuide from './PesticideGuide';
 import PlantingCalendar from './PlantingCalendar';
 import WateringGuide from './WateringGuide';
 import FarmingCalculator from './FarmingCalculator';
+import OfflinePlantLibrary from './OfflinePlantLibrary';
 import {
   View,
   Text,
@@ -18,6 +19,7 @@ export default function OfflineTools({ onBack }) {
   const [showPlantingCalendar, setShowPlantingCalendar] = useState(false);
   const [showWateringGuide, setShowWateringGuide] = useState(false);
   const [showFarmingCalculator, setShowFarmingCalculator] = useState(false);
+  const [showOfflinePlantLibrary, setShowOfflinePlantLibrary] = useState(false);
 
 if (showPesticideGuide) {
   return (
@@ -47,11 +49,19 @@ if (showPesticideGuide) {
     />
   );
   }
+  if (showOfflinePlantLibrary) {
+  return (
+    <OfflinePlantLibrary
+      onBack={() => setShowOfflinePlantLibrary(false)}
+    />
+  );
+}
 
   const tools = [
     {
       title: '🌱 Offline Plant Library',
       description: 'Explore plant names, characteristics and growing information.',
+      action: 'offline-plant-library',
     },
     {
       title: '🦠 Plant Diseases and Treatments',
@@ -129,7 +139,7 @@ if (showPesticideGuide) {
   } else if (tool.action === 'farming-calculator') {
     setShowFarmingCalculator(true);
 
-  } else if (tool.action === 'plant-library') {
+  } else if (tool.action === 'offline-plant-library') {
     setShowPlantLibrary(true);
 
   } else if (tool.action === 'plant-diseases') {

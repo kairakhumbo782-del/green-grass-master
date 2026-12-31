@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import PesticideGuide from './PesticideGuide';
 import {
   View,
   Text,
@@ -10,6 +11,15 @@ import {
 
 export default function OfflineTools({ onBack }) {
   const [selectedTool, setSelectedTool] = useState(null);
+  const [showPesticideGuide, setShowPesticideGuide] = useState(false);
+
+if (showPesticideGuide) {
+  return (
+    <PesticideGuide
+      onBack={() => setShowPesticideGuide(false)}
+    />
+  );
+}
 
   const tools = [
     {
@@ -39,6 +49,7 @@ export default function OfflineTools({ onBack }) {
     {
       title: '🧴 Common Pesticides and Their Uses',
       description: 'Explore insecticides, fungicides, herbicides, acaricides and nematicides, including product photographs.',
+      action: 'pesticides',
     },
   ];
 
@@ -75,7 +86,13 @@ export default function OfflineTools({ onBack }) {
           <TouchableOpacity
             key={index}
             style={styles.toolCard}
-            onPress={() => setSelectedTool(tool.title)}
+            onPress={() => {
+            if (tool.action === 'pesticides') {
+             setShowPesticideGuide(true);
+            } else {
+             setSelectedTool(tool.title);
+           }
+         }}
           >
             <Text style={styles.toolTitle}>{tool.title}</Text>
             <Text style={styles.toolDescription}>

@@ -140,7 +140,7 @@ if (showPesticideGuide) {
     setShowFarmingCalculator(true);
 
   } else if (tool.action === 'offline-plant-library') {
-    setShowPlantLibrary(true);
+  setShowOfflinePlantLibrary(true);
 
   } else if (tool.action === 'plant-diseases') {
     setShowPlantDiseases(true);

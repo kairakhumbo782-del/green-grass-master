@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import PesticideGuide from './PesticideGuide';
 import PlantingCalendar from './PlantingCalendar';
+import WateringGuide from './WateringGuide';
 import {
   View,
   Text,
@@ -14,6 +15,7 @@ export default function OfflineTools({ onBack }) {
   const [selectedTool, setSelectedTool] = useState(null);
   const [showPesticideGuide, setShowPesticideGuide] = useState(false);
   const [showPlantingCalendar, setShowPlantingCalendar] = useState(false);
+  const [showWateringGuide, setShowWateringGuide] = useState(false);
 
 if (showPesticideGuide) {
   return (
@@ -26,6 +28,13 @@ if (showPesticideGuide) {
   return (
     <PlantingCalendar
       onBack={() => setShowPlantingCalendar(false)}
+    />
+  );
+  }
+  if (showWateringGuide) {
+  return (
+    <WateringGuide
+      onBack={() => setShowWateringGuide(false)}
     />
   );
   }
@@ -47,6 +56,7 @@ if (showPesticideGuide) {
     {
       title: '💧 Watering and Plant Care',
       description: 'Learn about watering, pruning and general plant care.',
+      action: 'watering-guide',
     },
     {
       title: '🧮 Farming Calculator',
@@ -97,14 +107,17 @@ if (showPesticideGuide) {
             key={index}
             style={styles.toolCard}
             onPress={() => {
-              if (tool.action === 'pesticides') {
-                setShowPesticideGuide(true);
-             } else if (tool.action === 'planting-calendar') {
-                setShowPlantingCalendar(true);
-             } else {
-                setSelectedTool(tool.title);
-           }
-         }}
+              onPress={() => {
+  if (tool.action === 'pesticides') {
+    setShowPesticideGuide(true);
+  } else if (tool.action === 'planting-calendar') {
+    setShowPlantingCalendar(true);
+  } else if (tool.action === 'watering-guide') {
+    setShowWateringGuide(true);
+  } else {
+    setSelectedTool(tool.title);
+  }
+}}
           >
             <Text style={styles.toolTitle}>{tool.title}</Text>
             <Text style={styles.toolDescription}>

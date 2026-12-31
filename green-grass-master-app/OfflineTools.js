@@ -13,6 +13,7 @@ import {
 export default function OfflineTools({ onBack }) {
   const [selectedTool, setSelectedTool] = useState(null);
   const [showPesticideGuide, setShowPesticideGuide] = useState(false);
+  const [showPlantingCalendar, setShowPlantingCalendar] = useState(false);
 
 if (showPesticideGuide) {
   return (
@@ -21,6 +22,13 @@ if (showPesticideGuide) {
     />
   );
 }
+  if (showPlantingCalendar) {
+  return (
+    <PlantingCalendar
+      onBack={() => setShowPlantingCalendar(false)}
+    />
+  );
+  }
 
   const tools = [
     {
@@ -34,6 +42,7 @@ if (showPesticideGuide) {
     {
       title: '📅 Malawi Planting Calendar',
       description: 'Explore seasonal planting guidance for Malawi.',
+      action: 'planting-calendar',
     },
     {
       title: '💧 Watering and Plant Care',
@@ -88,10 +97,12 @@ if (showPesticideGuide) {
             key={index}
             style={styles.toolCard}
             onPress={() => {
-            if (tool.action === 'pesticides') {
-             setShowPesticideGuide(true);
-            } else {
-             setSelectedTool(tool.title);
+              if (tool.action === 'pesticides') {
+                setShowPesticideGuide(true);
+             } else if (tool.action === 'planting-calendar') {
+                setShowPlantingCalendar(true);
+             } else {
+                setSelectedTool(tool.title);
            }
          }}
           >

@@ -20,6 +20,7 @@ import PlantScanner from './PlantScanner';
 import DiseaseDetector from './DiseaseDetector';
 import DiagnosisHistory from './DiagnosisHistory';
 import PlantScannerHistory from './PlantScannerHistory';
+import OfflineTools from './OfflineTools';
 
 const backgrounds = {
   sunny: require('./assets/backgrounds/sunny.jpg'),
@@ -42,6 +43,7 @@ export default function App() {
   const [showDiseaseDetector, setShowDiseaseDetector] = useState(false);
   const [showDiagnosisHistory, setShowDiagnosisHistory] = useState(false);
   const [showPlantScannerHistory, setShowPlantScannerHistory] = useState(false);
+  const [showOfflineTools, setShowOfflineTools] = useState(false);
 
   const hour = new Date().getHours();
 
@@ -176,6 +178,13 @@ export default function App() {
 
   if (showPlantLibrary) {
     return <PlantLibrary onBack={() => setShowPlantLibrary(false)} />;
+  }
+  if (showOfflineTools) {
+  return (
+    <OfflineTools
+      onBack={() => setShowOfflineTools(false)}
+    />
+  );
   }
 
   // Main home screen
@@ -347,6 +356,15 @@ export default function App() {
               Explore useful plant information.
             </Text>
           </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.menuButton}
+                onPress={() => setShowOfflineTools(true)}
+          >
+            <Text style={styles.menuTitle}>📱 Offline Tools</Text>
+            <Text style={styles.menuDescription}>
+             Access farming guides, planting calendars, calculators and pesticide information without internet.
+            </Text>
+         </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.menuButton}

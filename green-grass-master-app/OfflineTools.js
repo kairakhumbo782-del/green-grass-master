@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import PesticideGuide from './PesticideGuide';
 import PlantingCalendar from './PlantingCalendar';
 import WateringGuide from './WateringGuide';
+import FarmingCalculator from './FarmingCalculator';
 import {
   View,
   Text,
@@ -16,6 +17,7 @@ export default function OfflineTools({ onBack }) {
   const [showPesticideGuide, setShowPesticideGuide] = useState(false);
   const [showPlantingCalendar, setShowPlantingCalendar] = useState(false);
   const [showWateringGuide, setShowWateringGuide] = useState(false);
+  const [showFarmingCalculator, setShowFarmingCalculator] = useState(false);
 
 if (showPesticideGuide) {
   return (
@@ -35,6 +37,13 @@ if (showPesticideGuide) {
   return (
     <WateringGuide
       onBack={() => setShowWateringGuide(false)}
+    />
+  );
+  }
+  if (showFarmingCalculator) {
+  return (
+    <FarmingCalculator
+      onBack={() => setShowFarmingCalculator(false)}
     />
   );
   }
@@ -61,6 +70,7 @@ if (showPesticideGuide) {
     {
       title: '🧮 Farming Calculator',
       description: 'Calculate plant spacing, seed requirements and other farming measurements.',
+      action: 'farming-calculator',
     },
     {
       title: '📋 Saved Plant Records',
@@ -107,13 +117,24 @@ if (showPesticideGuide) {
             key={index}
             style={styles.toolCard}
             onPress={() => {
-              onPress={() => {
   if (tool.action === 'pesticides') {
     setShowPesticideGuide(true);
+
   } else if (tool.action === 'planting-calendar') {
     setShowPlantingCalendar(true);
+
   } else if (tool.action === 'watering-guide') {
     setShowWateringGuide(true);
+
+  } else if (tool.action === 'farming-calculator') {
+    setShowFarmingCalculator(true);
+
+  } else if (tool.action === 'plant-library') {
+    setShowPlantLibrary(true);
+
+  } else if (tool.action === 'plant-diseases') {
+    setShowPlantDiseases(true);
+
   } else {
     setSelectedTool(tool.title);
   }

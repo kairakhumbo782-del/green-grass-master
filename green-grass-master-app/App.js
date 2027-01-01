@@ -1,11 +1,12 @@
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   ScrollView,
+  PanResponder,
   StyleSheet,
   ActivityIndicator,
   ImageBackground,
@@ -44,6 +45,61 @@ export default function App() {
   const [showDiagnosisHistory, setShowDiagnosisHistory] = useState(false);
   const [showPlantScannerHistory, setShowPlantScannerHistory] = useState(false);
   const [showOfflineTools, setShowOfflineTools] = useState(false);
+
+    const screenOrder = [
+    'home',
+    'plantScanner',
+    'diseaseDetector',
+    'plantLibrary',
+    'offlineTools',
+    'diagnosisHistory',
+    'plantScannerHistory',
+  ];
+
+  const currentScreen =
+    showPlantScanner ? 'plantScanner' :
+    showDiseaseDetector ? 'diseaseDetector' :
+    showPlantLibrary ? 'plantLibrary' :
+    showOfflineTools ? 'offlineTools' :
+    showDiagnosisHistory ? 'diagnosisHistory' :
+    showPlantScannerHistory ? 'plantScannerHistory' :
+    'home';
+
+  function navigateBySwipe(direction) {
+    const currentIndex = screenOrder.indexOf(currentScreen);
+    const nextIndex = currentIndex + direction;
+
+    if (nextIndex < 0 || nextIndex >= screenOrder.length) {
+      return;
+    }
+
+    const nextScreen = screenOrder[nextIndex];
+
+    setShowPlantScanner(nextScreen === 'plantScanner');
+    setShowDiseaseDetector(nextScreen === 'diseaseDetector');
+    setShowPlantLibrary(nextScreen === 'plantLibrary');
+    setShowOfflineTools(nextScreen === 'offlineTools');
+    setShowDiagnosisHistory(nextScreen === 'diagnosisHistory');
+    setShowPlantScannerHistory(nextScreen === 'plantScannerHistory');
+  }
+
+  const swipeResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, gesture) =>
+          Math.abs(gesture.dx) > 35 &&
+          Math.abs(gesture.dx) > Math.abs(gesture.dy) * 1.4,
+
+        onPanResponderRelease: (_, gesture) => {
+          if (gesture.dx < -70) {
+            navigateBySwipe(1);
+          } else if (gesture.dx > 70) {
+            navigateBySwipe(-1);
+          }
+        },
+      }),
+    [currentScreen]
+  );
 
   const hour = new Date().getHours();
 
@@ -187,8 +243,9 @@ export default function App() {
   );
   }
 
-  // Main home screen
-  return (
+  // Main home scree
+    return (
+  <View style={{ flex: 1 }} {...swipeResponder.panHandlers}>
     <ImageBackground
       source={backgrounds[backgroundKey]}
       style={styles.background}
@@ -393,6 +450,7 @@ export default function App() {
               <Text style={styles.watermark}>@sagacious</Text>
       </View>
     </ImageBackground>
+  </View>
   );
 }
 

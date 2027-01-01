@@ -10,78 +10,45 @@ import {
   StyleSheet,
 } from 'react-native';
 
-const categories = [
-  'All',
-  'Insecticides',
-  'Fungicides',
-  'Herbicides',
-  'Acaricides',
-  'Nematicides',
-];
 
 const products = [
   {
     name: 'Acclima 240 EC',
     category: 'Insecticides',
-    active: 'Acetamiprid 150 g/L + Indoxacarb 90 g/L',
+    manufacturer: 'AECI Limited',
     registration: 'MW/PCB/2021/1075',
-    uses: 'Controls pests including aphids, fall armyworm, diamondback moth, whiteflies and bollworms on crops listed on its label.',
-  },
-  {
-    name: 'ACE 750 SP',
-    category: 'Insecticides',
-    active: 'Acephate 750 g/kg',
-    registration: 'MW/PCB/2018/R/0119',
-    uses: 'Controls various crop pests including aphids, thrips, cutworms and diamondback moth on specified crops.',
+    formulation: 'Emulsifiable concentrate (EC)',
+    active: 'Acetamiprid 150 g/L + Indoxacarb 90 g/L',
+    crops: 'Apples and tomatoes',
+    pests: 'Codling moth larvae on apples; African bollworm larvae and aphids on tomatoes.',
+    withholding: 'Apples: 14 days. Tomatoes: 3 days.',
+    safety:
+      'Danger. Flammable liquid and vapour. Harmful if swallowed or inhaled. Causes skin and serious eye irritation. May cause allergic skin reactions and dizziness. Toxic to aquatic life.',
+    precautions:
+      'Wear protective gloves, protective clothing, eye protection and face protection. Avoid breathing spray mist or vapour. Keep away from flames and heat. Prevent contamination of rivers, dams, food and drinking water.',
+    labelNote:
+      'Uses and application instructions must be checked against the complete product label. The label also contains resistance-management instructions.',
+    source: 'Uploaded ACCLIMA 240 EC product label, 11 pages.',
   },
   {
     name: 'Barrier 450 SC',
     category: 'Fungicides',
-    active: 'Maneb 325 g/L + Procymidone 125 g/L + Zinc oxide 4.7 g/L',
-    registration: 'MW/PCB/2021/R/0754',
-    uses: 'Listed for management of early blight, late blight and Septoria leaf spot on tomatoes and potatoes.',
-  },
-  {
-    name: 'Mycoguard',
-    category: 'Fungicides',
-    active: 'Chlorothalonil 720 g/L',
-    registration: 'MW/PCB/2015/0686',
-    uses: 'Preventative fungicide for fungal diseases on specified crops including tomatoes, potatoes and groundnuts.',
-  },
-  {
-    name: 'Defender 250 EC',
-    category: 'Fungicides',
-    active: 'Difenoconazole 250 g/L',
-    registration: 'MW/PCB/2015/0688',
-    uses: 'Systemic fungicide listed for fungal disease management on beans, soybeans, tomatoes, groundnuts and citrus.',
-  },
-  {
-    name: 'Baseline 960',
-    category: 'Herbicides',
-    active: 'S-Metolachlor 960 g/L',
-    registration: 'MW/PCB/2016/0801',
-    uses: 'Pre-emergence control of annual grasses and yellow nutsedge on specified crops.',
-  },
-  {
-    name: 'Rescue',
-    category: 'Herbicides',
-    active: 'MCPA 400 g/L',
-    registration: 'MW/PCB/2015/0687',
-    uses: 'Selective herbicide listed for control of mainly broadleaf weeds and certain grasses in crops.',
-  },
-  {
-    name: 'Dynamec 018 EC',
-    category: 'Acaricides',
-    active: 'Abamectin 18 g/L',
-    registration: 'MW/PCB/2014/R/0303',
-    uses: 'Insecticide and acaricide listed for control of motile mite stages and certain insect pests on specified crops.',
-  },
-  {
-    name: 'Flowable Sulphur 700 SC',
-    category: 'Acaricides',
-    active: 'Sulphur 700 g/L',
-    registration: 'Check current product label',
-    uses: 'Listed as a fungicide and acaricide for powdery mildew and specified mite problems.',
+    manufacturer: 'Plaaskem (Pty) Ltd',
+    registration: 'MW/PCB/2016/0754',
+    formulation: 'Suspension concentrate (SC)',
+    active:
+      'Maneb 325 g/L + Procymidone 125 g/L + Zinc oxide 4.7 g/L',
+    crops: 'Potatoes and tomatoes',
+    pests:
+      'Early blight and late blight on potatoes; early blight, late blight and Septoria leaf spot on tomatoes.',
+    withholding: 'Check the complete product label for the applicable withholding period.',
+    safety:
+      'Follow the label warnings. Avoid inhaling fumes or spray mist and prevent contamination of water sources.',
+    precautions:
+      'Wear the protective equipment specified on the label. Wash after handling, avoid spray drift and dispose of containers safely.',
+    labelNote:
+      'The label includes crop-specific application instructions and fungicide resistance-management guidance.',
+    source: 'Uploaded Barrier 450 SC - Malawi product label.',
   },
 ];
 
@@ -147,48 +114,86 @@ export default function PesticideGuide({ onBack }) {
           ))}
         </ScrollView>
 
-        {selected ? (
-          <View style={styles.detailCard}>
-            <Text style={styles.productName}>{selected.name}</Text>
-            <Text style={styles.field}>Category</Text>
-            <Text style={styles.value}>{selected.category}</Text>
-            <Text style={styles.field}>Active ingredient</Text>
-            <Text style={styles.value}>{selected.active}</Text>
-            <Text style={styles.field}>Registration reference</Text>
-            <Text style={styles.value}>{selected.registration}</Text>
-            <Text style={styles.field}>Uses</Text>
-            <Text style={styles.value}>{selected.uses}</Text>
+        
+{selected ? (
+  <View style={styles.detailCard}>
+    <Text style={styles.productName}>{selected.name}</Text>
 
-            <Text style={styles.warning}>
-              Always confirm current registration and follow the
-              product's approved label. Never estimate application doses.
-            </Text>
+    <Text style={styles.productCategory}>
+      {selected.category}
+    </Text>
 
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={() => setSelected(null)}
-            >
-              <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
-            </TouchableOpacity>
-          </View>
-        ) : (
-          filteredProducts.map((product) => (
-            <TouchableOpacity
-              key={product.name}
-              style={styles.productCard}
-              onPress={() => setSelected(product)}
-            >
-              <Text style={styles.productName}>{product.name}</Text>
-              <Text style={styles.productCategory}>
-                {product.category}
-              </Text>
-              <Text style={styles.productDescription}>
-                {product.uses}
-              </Text>
-              <Text style={styles.openText}>VIEW PRODUCT DETAILS →</Text>
-            </TouchableOpacity>
-          ))
-        )}
+    <Text style={styles.field}>Manufacturer / Registration holder</Text>
+    <Text style={styles.value}>{selected.manufacturer}</Text>
+
+    <Text style={styles.field}>Malawi registration number on label</Text>
+    <Text style={styles.value}>{selected.registration}</Text>
+
+    <Text style={styles.field}>Formulation</Text>
+    <Text style={styles.value}>{selected.formulation}</Text>
+
+    <Text style={styles.field}>Active ingredients</Text>
+    <Text style={styles.value}>{selected.active}</Text>
+
+    <Text style={styles.field}>Crops listed on label</Text>
+    <Text style={styles.value}>{selected.crops}</Text>
+
+    <Text style={styles.field}>Pests or diseases listed on label</Text>
+    <Text style={styles.value}>{selected.pests}</Text>
+
+    <Text style={styles.field}>Withholding period</Text>
+    <Text style={styles.value}>{selected.withholding}</Text>
+
+    <Text style={styles.field}>Safety warnings</Text>
+    <Text style={styles.value}>{selected.safety}</Text>
+
+    <Text style={styles.field}>Precautions</Text>
+    <Text style={styles.value}>{selected.precautions}</Text>
+
+    <Text style={styles.field}>Additional information</Text>
+    <Text style={styles.value}>{selected.labelNote}</Text>
+
+    <Text style={styles.field}>Information source</Text>
+    <Text style={styles.value}>{selected.source}</Text>
+
+    <Text style={styles.warning}>
+      Always read the complete, current approved product label
+      before use. Registration numbers printed on these documents
+      have not been independently confirmed as currently valid.
+      Never use this guide as a substitute for the official label.
+    </Text>
+
+    <TouchableOpacity
+      style={styles.closeButton}
+      onPress={() => setSelected(null)}
+    >
+      <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
+    </TouchableOpacity>
+  </View>
+) : (
+  filteredProducts.map((product) => (
+    <TouchableOpacity
+      key={product.name}
+      style={styles.productCard}
+      onPress={() => setSelected(product)}
+    >
+      <Text style={styles.productName}>{product.name}</Text>
+      <Text style={styles.productCategory}>
+        {product.category}
+      </Text>
+      <Text style={styles.productDescription}>
+        {product.active}
+      </Text>
+      <Text style={styles.productDescription}>
+        {product.pests}
+      </Text>
+      <Text style={styles.openText}>
+        VIEW PRODUCT DETAILS →
+      </Text>
+    </TouchableOpacity>
+  ))
+)}
+
 
         {!selected && filteredProducts.length === 0 && (
           <Text style={styles.empty}>

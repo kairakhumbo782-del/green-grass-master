@@ -6,6 +6,8 @@ import WateringGuide from './WateringGuide';
 import FarmingCalculator from './FarmingCalculator';
 import OfflinePlantLibrary from './OfflinePlantLibrary';
 import OfflineDiseaseGuide from './OfflineDiseaseGuide';
+import DiagnosisHistory from './DiagnosisHistory';
+import PlantScannerHistory from './PlantScannerHistory';
 import {
   View,
   Text,
@@ -22,6 +24,8 @@ export default function OfflineTools({ onBack }) {
   const [showFarmingCalculator, setShowFarmingCalculator] = useState(false);
   const [showOfflinePlantLibrary, setShowOfflinePlantLibrary] = useState(false);
   const [showOfflineDiseaseGuide, setShowOfflineDiseaseGuide] = useState(false);
+  const [showDiagnosisHistory, setShowDiagnosisHistory] = useState(false);
+  const [showPlantScannerHistory, setShowPlantScannerHistory] = useState(false);
 
 if (showPesticideGuide) {
   return (
@@ -65,6 +69,21 @@ if (showPesticideGuide) {
     />
   );
 }
+  if (showDiagnosisHistory) {
+  return (
+    <DiagnosisHistory
+      onBack={() => setShowDiagnosisHistory(false)}
+    />
+  );
+}
+
+if (showPlantScannerHistory) {
+  return (
+    <PlantScannerHistory
+      onBack={() => setShowPlantScannerHistory(false)}
+    />
+  );
+}
 
   const tools = [
     {
@@ -93,9 +112,15 @@ if (showPesticideGuide) {
       action: 'farming-calculator',
     },
     {
-      title: '📋 Saved Plant Records',
-      description: 'Access your saved diagnosis and plant scanner history.',
-    },
+  title: '📋 Plant Diagnosis History',
+  description: 'View your previously saved plant health diagnoses and reports.',
+  action: 'diagnosis-history',
+},
+{
+  title: '🌿 Plant Scanner History',
+  description: 'View previously identified plants, photographs and saved reports.',
+  action: 'scanner-history',
+},
     {
       title: '🧴 Common Pesticides and Their Uses',
       description: 'Explore insecticides, fungicides, herbicides, acaricides and nematicides, including product photographs.',
@@ -154,6 +179,12 @@ if (showPesticideGuide) {
 
   } else if (tool.action === 'offline-disease-guide') {
   setShowOfflineDiseaseGuide(true);
+    
+ } else if (tool.action === 'diagnosis-history') {
+  setShowDiagnosisHistory(true);
+
+ } else if (tool.action === 'scanner-history') {
+  setShowPlantScannerHistory(true);
 
   } else {
     setSelectedTool(tool.title);

@@ -1,5 +1,4 @@
 
-
 import React, { useState } from 'react';
 import {
   View,
@@ -10,47 +9,155 @@ import {
   StyleSheet,
 } from 'react-native';
 
+const categories = [
+  'All',
+  'Insecticides',
+  'Fungicides',
+  'Herbicides',
+  'Acaricides',
+];
 
 const products = [
   {
-    name: 'Acclima 240 EC',
+    name: 'ACCLIMA 240 EC',
     category: 'Insecticides',
     manufacturer: 'AECI Limited',
     registration: 'MW/PCB/2021/1075',
+    market: 'Malawi label supplied',
     formulation: 'Emulsifiable concentrate (EC)',
     active: 'Acetamiprid 150 g/L + Indoxacarb 90 g/L',
     crops: 'Apples and tomatoes',
     pests: 'Codling moth larvae on apples; African bollworm larvae and aphids on tomatoes.',
     withholding: 'Apples: 14 days. Tomatoes: 3 days.',
-    safety:
-      'Danger. Flammable liquid and vapour. Harmful if swallowed or inhaled. Causes skin and serious eye irritation. May cause allergic skin reactions and dizziness. Toxic to aquatic life.',
-    precautions:
-      'Wear protective gloves, protective clothing, eye protection and face protection. Avoid breathing spray mist or vapour. Keep away from flames and heat. Prevent contamination of rivers, dams, food and drinking water.',
-    labelNote:
-      'Uses and application instructions must be checked against the complete product label. The label also contains resistance-management instructions.',
-    source: 'Uploaded ACCLIMA 240 EC product label, 11 pages.',
+    application: 'Follow the crop-specific instructions on the complete product label.',
+    safety: 'Flammable. Harmful if swallowed or inhaled. Can irritate skin and eyes and may cause allergic skin reactions, dizziness and other health effects.',
+    precautions: 'Wear protective gloves, clothing and eye/face protection. Avoid breathing spray mist or vapour. Keep away from flames and heat. Prevent contamination of water, food and feed.',
+    labelNote: 'The label includes resistance-management instructions. Printed registration does not independently confirm current registration status.',
+    source: 'Uploaded ACCLIMA 240 EC label.',
   },
   {
-    name: 'Barrier 450 SC',
+    name: 'BARRIER 450 SC',
     category: 'Fungicides',
     manufacturer: 'Plaaskem (Pty) Ltd',
     registration: 'MW/PCB/2016/0754',
+    market: 'Malawi label supplied',
     formulation: 'Suspension concentrate (SC)',
-    active:
-      'Maneb 325 g/L + Procymidone 125 g/L + Zinc oxide 4.7 g/L',
+    active: 'Maneb 325 g/L + Procymidone 125 g/L + Zinc oxide 4.7 g/L',
     crops: 'Potatoes and tomatoes',
-    pests:
-      'Early blight and late blight on potatoes; early blight, late blight and Septoria leaf spot on tomatoes.',
-    withholding: 'Check the complete product label for the applicable withholding period.',
-    safety:
-      'Follow the label warnings. Avoid inhaling fumes or spray mist and prevent contamination of water sources.',
-    precautions:
-      'Wear the protective equipment specified on the label. Wash after handling, avoid spray drift and dispose of containers safely.',
-    labelNote:
-      'The label includes crop-specific application instructions and fungicide resistance-management guidance.',
-    source: 'Uploaded Barrier 450 SC - Malawi product label.',
+    pests: 'Early blight and late blight on potatoes; early blight, late blight and Septoria leaf spot on tomatoes.',
+    withholding: 'Check the complete product label for the applicable crop-specific period.',
+    application: 'Follow the crop-specific spray instructions on the complete product label.',
+    safety: 'Avoid inhaling fumes or spray mist. Prevent contact with skin and eyes.',
+    precautions: 'Use the protective equipment specified on the label. Avoid spray drift and contamination of rivers, dams and other water sources. Clean equipment and dispose of containers as directed.',
+    labelNote: 'The label includes crop-specific application instructions and resistance-management guidance.',
+    source: 'Uploaded Barrier 450 SC - Malawi label.',
+  },
+  {
+    name: 'ACE 750 SP',
+    category: 'Insecticides',
+    manufacturer: 'ATS',
+    registration: 'Not confirmed for Malawi',
+    market: 'Zambia label supplied',
+    formulation: 'Soluble powder (SP)',
+    active: 'Acephate 750 g/kg',
+    crops: 'Crops listed on the supplied Zambia label include avocados, apples, pears, cabbage, macadamias, potatoes and tobacco.',
+    pests: 'Insect pests specified for each crop in the original label.',
+    withholding: 'Use the crop-specific withholding period on the original label. Do not assume the Zambia instructions apply in Malawi.',
+    application: 'Follow the original label instructions for the relevant crop and pest.',
+    safety: 'Follow all label warnings. Avoid exposure during mixing and spraying.',
+    precautions: 'Use the protective equipment stated on the label. Prevent contamination of food, feed and water. Observe all label disposal instructions.',
+    labelNote: 'Foreign-market label. Malawi registration and approved uses have not been confirmed.',
+    source: 'Uploaded Ace 750 SP - ATS - Zambia label.',
+  },
+  {
+    name: 'FLOWABLE SULPHUR',
+    category: 'Fungicides',
+    manufacturer: 'Nulandis, a division of AECI Limited',
+    registration: 'Not confirmed for Malawi',
+    market: 'Zimbabwe label supplied',
+    formulation: 'Suspension concentrate',
+    active: 'Sulfur 700 g/L',
+    crops: 'Apples, pears, avocados, beans, citrus, cucurbits, grapevines, ornamentals, peaches, plums, apricots, peas and tomatoes, as specified on the label.',
+    pests: 'Powdery mildew, certain fungal diseases, mites and thrips. Specific crop and pest combinations vary.',
+    withholding: 'The label states 4–6 weeks for wine and table grapes in its general warning, while its grapevine directions also give crop-specific restrictions. Consult the complete label.',
+    application: 'Mix and apply as a spray according to the crop-specific label directions. Do not use on crops or cultivars identified as sulfur-sensitive.',
+    safety: 'Harmful if swallowed and may cause skin irritation. Do not apply above 32°C.',
+    precautions: 'Avoid inhaling spray mist and contact with eyes. Wear rubber gloves and a face shield when handling concentrate. Keep away from food, feed and water. Avoid drift.',
+    labelNote: 'Do not apply to muskmelons or cucumbers according to the supplied label. Do not use mineral oil on citrus within four weeks after sulfur application.',
+    source: 'Uploaded Flowable Sulphur - ATS - Zimbabwe label.',
+  },
+  {
+    name: 'DYNAMEC 1.8 EC',
+    category: 'Acaricides',
+    manufacturer: 'Syngenta Crop Protection',
+    registration: 'TPRI approval stated on supplied label; Malawi registration not confirmed',
+    market: 'Tanzania label supplied',
+    formulation: 'Emulsifiable concentrate (EC)',
+    active: 'Abamectin 18 g/L',
+    crops: 'Ornamentals, cucurbits, brassicas and tomatoes, as listed on the supplied label.',
+    pests: 'Two-spotted spider mites, Agromyzid leafminers, flower thrips and diamond-back moth, depending on crop.',
+    withholding: 'Cucurbits: 7 days. Brassicas: 3 days. Tomatoes: 3 days. Ornamentals: no period stated in the supplied table.',
+    application: 'The label describes contact and translaminar activity. Crop-specific spray instructions and coverage requirements must be followed.',
+    safety: 'WHO Class II, moderately hazardous. Harmful. Very toxic to bees.',
+    precautions: 'Wear protective clothing. Avoid contact with skin, eyes and clothing and do not inhale vapour or spray mist. Do not spray while bees are actively foraging. Protect water sources and keep livestock out of treated areas.',
+    labelNote: 'The label advises keeping greenhouse pollination bees in their hives for 24 hours after application. Malawi registration is not established by TPRI approval.',
+    source: 'Uploaded Dynamec 1.8 EC label.',
+  },
+  {
+    name: 'BASELINE 960 EC',
+    category: 'Herbicides',
+    manufacturer: 'UPL South Africa (Pty) Ltd',
+    registration: 'South African registration stated on label',
+    market: 'South Africa label supplied',
+    formulation: 'Emulsifiable concentrate (EC)',
+    active: 'S-metolachlor 960 g/L',
+    crops: 'Maize, dry beans, groundnuts, sunflower, green beans, cotton, lupins and sugarcane; soybeans in the summer rainfall region.',
+    pests: 'Annual grasses and yellow nutsedge under the conditions stated on the label. Some broadleaf weeds have variable control.',
+    withholding: 'Check the complete label. No general withholding period is provided in the inspected label section.',
+    application: 'Primarily post-plant pre-emergence application. The supplied label also describes limited post-emergence use in maize under specific conditions.',
+    safety: 'Combustible liquid. Harmful if swallowed or inhaled. Causes skin irritation and serious eye damage. Very toxic to aquatic life.',
+    precautions: 'Keep away from ignition sources. Wear protective gloves, clothing and eye/face protection. Avoid breathing spray mist. Prevent contamination of water.',
+    labelNote: 'Important: the label specifically says not to apply as a pre-emergence treatment on maize. Follow all soil and crop restrictions.',
+    source: 'Uploaded Baseline 960 EC label, South Africa.',
+  },
+  {
+    name: 'RESCUE',
+    category: 'Herbicides',
+    manufacturer: 'See registration holder details on supplied label',
+    registration: 'South African registration stated on label',
+    market: 'South Africa label supplied',
+    formulation: 'See complete product label',
+    active: 'MCPA potassium salt',
+    crops: 'The supplied label includes crops and sites such as maize, potatoes, sugarcane, wheat, grain sorghum, established grass pastures and lawns.',
+    pests: 'Broadleaf weeds and certain grasses. Weed control depends on species and growth stage.',
+    withholding: 'Check the complete product label for the relevant crop and use.',
+    application: 'The label describes pre-emergence and post-emergence uses, with crop-specific instructions. Application may be by ground equipment or approved aerial application.',
+    safety: 'Prolonged exposure may irritate the nose and throat. Sleepiness and stiffness are listed as possible symptoms.',
+    precautions: 'Wear rubber gloves and a face shield when handling concentrate. Avoid spray drift onto susceptible broadleaf crops. Avoid inhalation and contact with skin and eyes.',
+    labelNote: 'The supplied label identifies Rescue as a group 4 herbicide. Follow its crop, weed and application restrictions.',
+    source: 'Uploaded Rescue product label, South Africa.',
+  },
+  {
+    name: 'THAT FLOWABLE SULFUR',
+    category: 'Fungicides',
+    manufacturer: 'Stoller Enterprises, Inc.',
+    registration: 'US EPA Reg. No. 57538-5',
+    market: 'United States EPA label supplied',
+    formulation: 'Flowable sulfur',
+    active: 'Sulfur 52% (6 lb sulfur per US gallon)',
+    crops: 'Crop uses are listed in the full US label.',
+    pests: 'Sulfur product. Consult the complete label for the specific crop, disease or pest uses.',
+    withholding: 'Check the crop-specific directions in the full label.',
+    application: 'Follow the full US EPA label and its agricultural or non-agricultural use requirements.',
+    safety: 'Caution. Harmful if swallowed, inhaled or absorbed through skin.',
+    precautions: 'Wear long sleeves, long pants, chemical-resistant gloves, shoes and socks, and protective eyewear. Avoid breathing mist and contact with skin and eyes. Do not apply directly to water.',
+    labelNote: 'This is a separate product from Flowable Sulphur 700 g/L. Its US EPA registration does not establish approval for Malawi.',
+    source: 'Uploaded THAT Flowable Sulfur US EPA label.',
   },
 ];
+
+const getSearchText = (product) =>
+  Object.values(product).join(' ').toLowerCase();
 
 export default function PesticideGuide({ onBack }) {
   const [category, setCategory] = useState('All');
@@ -61,10 +168,10 @@ export default function PesticideGuide({ onBack }) {
     const matchesCategory =
       category === 'All' || product.category === category;
 
-    const text =
-      `${product.name} ${product.active} ${product.uses}`.toLowerCase();
+    const matchesSearch =
+      getSearchText(product).includes(search.trim().toLowerCase());
 
-    return matchesCategory && text.includes(search.toLowerCase());
+    return matchesCategory && matchesSearch;
   });
 
   return (
@@ -76,12 +183,12 @@ export default function PesticideGuide({ onBack }) {
 
         <Text style={styles.heading}>PESTICIDE GUIDE</Text>
         <Text style={styles.subtitle}>
-          Common agricultural pesticides and their uses.
+          Agricultural pesticide information from supplied product labels.
         </Text>
 
         <TextInput
           style={styles.search}
-          placeholder="Search products or active ingredients"
+          placeholder="Search products, ingredients, crops or pests"
           placeholderTextColor="#71816f"
           value={search}
           onChangeText={setSearch}
@@ -104,96 +211,100 @@ export default function PesticideGuide({ onBack }) {
                 setSelected(null);
               }}
             >
-              <Text style={[
-                styles.categoryText,
-                category === item && styles.activeCategoryText,
-              ]}>
+              <Text
+                style={[
+                  styles.categoryText,
+                  category === item && styles.activeCategoryText,
+                ]}
+              >
                 {item}
               </Text>
             </TouchableOpacity>
           ))}
         </ScrollView>
 
-        
-{selected ? (
-  <View style={styles.detailCard}>
-    <Text style={styles.productName}>{selected.name}</Text>
+        {selected ? (
+          <View style={styles.detailCard}>
+            <Text style={styles.productName}>{selected.name}</Text>
+            <Text style={styles.productCategory}>{selected.category}</Text>
 
-    <Text style={styles.productCategory}>
-      {selected.category}
-    </Text>
+            <Text style={styles.field}>Label market</Text>
+            <Text style={styles.value}>{selected.market}</Text>
 
-    <Text style={styles.field}>Manufacturer / Registration holder</Text>
-    <Text style={styles.value}>{selected.manufacturer}</Text>
+            <Text style={styles.field}>Manufacturer / Registration holder</Text>
+            <Text style={styles.value}>{selected.manufacturer}</Text>
 
-    <Text style={styles.field}>Malawi registration number on label</Text>
-    <Text style={styles.value}>{selected.registration}</Text>
+            <Text style={styles.field}>Registration information</Text>
+            <Text style={styles.value}>{selected.registration}</Text>
 
-    <Text style={styles.field}>Formulation</Text>
-    <Text style={styles.value}>{selected.formulation}</Text>
+            <Text style={styles.field}>Formulation</Text>
+            <Text style={styles.value}>{selected.formulation}</Text>
 
-    <Text style={styles.field}>Active ingredients</Text>
-    <Text style={styles.value}>{selected.active}</Text>
+            <Text style={styles.field}>Active ingredient(s)</Text>
+            <Text style={styles.value}>{selected.active}</Text>
 
-    <Text style={styles.field}>Crops listed on label</Text>
-    <Text style={styles.value}>{selected.crops}</Text>
+            <Text style={styles.field}>Crops listed on label</Text>
+            <Text style={styles.value}>{selected.crops}</Text>
 
-    <Text style={styles.field}>Pests or diseases listed on label</Text>
-    <Text style={styles.value}>{selected.pests}</Text>
+            <Text style={styles.field}>Pests, diseases or weeds</Text>
+            <Text style={styles.value}>{selected.pests}</Text>
 
-    <Text style={styles.field}>Withholding period</Text>
-    <Text style={styles.value}>{selected.withholding}</Text>
+            <Text style={styles.field}>Application information</Text>
+            <Text style={styles.value}>{selected.application}</Text>
 
-    <Text style={styles.field}>Safety warnings</Text>
-    <Text style={styles.value}>{selected.safety}</Text>
+            <Text style={styles.field}>Withholding period</Text>
+            <Text style={styles.value}>{selected.withholding}</Text>
 
-    <Text style={styles.field}>Precautions</Text>
-    <Text style={styles.value}>{selected.precautions}</Text>
+            <Text style={styles.field}>Safety warnings</Text>
+            <Text style={styles.value}>{selected.safety}</Text>
 
-    <Text style={styles.field}>Additional information</Text>
-    <Text style={styles.value}>{selected.labelNote}</Text>
+            <Text style={styles.field}>Precautions</Text>
+            <Text style={styles.value}>{selected.precautions}</Text>
 
-    <Text style={styles.field}>Information source</Text>
-    <Text style={styles.value}>{selected.source}</Text>
+            <Text style={styles.field}>Additional information</Text>
+            <Text style={styles.value}>{selected.labelNote}</Text>
 
-    <Text style={styles.warning}>
-      Always read the complete, current approved product label
-      before use. Registration numbers printed on these documents
-      have not been independently confirmed as currently valid.
-      Never use this guide as a substitute for the official label.
-    </Text>
+            <Text style={styles.field}>Information source</Text>
+            <Text style={styles.value}>{selected.source}</Text>
 
-    <TouchableOpacity
-      style={styles.closeButton}
-      onPress={() => setSelected(null)}
-    >
-      <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
-    </TouchableOpacity>
-  </View>
-) : (
-  filteredProducts.map((product) => (
-    <TouchableOpacity
-      key={product.name}
-      style={styles.productCard}
-      onPress={() => setSelected(product)}
-    >
-      <Text style={styles.productName}>{product.name}</Text>
-      <Text style={styles.productCategory}>
-        {product.category}
-      </Text>
-      <Text style={styles.productDescription}>
-        {product.active}
-      </Text>
-      <Text style={styles.productDescription}>
-        {product.pests}
-      </Text>
-      <Text style={styles.openText}>
-        VIEW PRODUCT DETAILS →
-      </Text>
-    </TouchableOpacity>
-  ))
-)}
+            <Text style={styles.warning}>
+              IMPORTANT: This entry summarises a supplied product label.
+              It is not confirmation of current Malawi registration or
+              permission to use the product in Malawi. Always check the
+              latest official Malawi registration and the complete,
+              current product label before purchase or use.
+            </Text>
 
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={() => setSelected(null)}
+            >
+              <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          filteredProducts.map((product) => (
+            <TouchableOpacity
+              key={product.name}
+              style={styles.productCard}
+              onPress={() => setSelected(product)}
+            >
+              <Text style={styles.productName}>{product.name}</Text>
+              <Text style={styles.productCategory}>
+                {product.category} · {product.market}
+              </Text>
+              <Text style={styles.productDescription}>
+                {product.active}
+              </Text>
+              <Text style={styles.productDescription}>
+                {product.pests}
+              </Text>
+              <Text style={styles.openText}>
+                VIEW PRODUCT DETAILS →
+              </Text>
+            </TouchableOpacity>
+          ))
+        )}
 
         {!selected && filteredProducts.length === 0 && (
           <Text style={styles.empty}>
@@ -202,10 +313,10 @@ export default function PesticideGuide({ onBack }) {
         )}
 
         <Text style={styles.warning}>
-          IMPORTANT: This is an educational guide, not a spraying
-          prescription. Product registration and approved uses can change.
-          Check the latest Malawi registration and the actual product label
-          before purchase or use.
+          EDUCATIONAL GUIDE ONLY: This is not a spraying prescription.
+          Product registration and approved uses can change. Do not use
+          a product on a crop or pest unless the current official label
+          and Malawi registration permit that use.
         </Text>
 
         <Text style={styles.footer}>Plant Master - @sagacious</Text>
@@ -293,11 +404,13 @@ const styles = StyleSheet.create({
     color: '#9bdc62',
     fontWeight: 'bold',
     marginBottom: 7,
+    fontSize: 12,
   },
   productDescription: {
     color: '#ffffff',
     fontSize: 13,
     lineHeight: 20,
+    marginTop: 4,
   },
   openText: {
     color: '#9bdc62',

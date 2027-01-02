@@ -311,17 +311,40 @@ const plants = [
     ],
   },
 ];
+const categories = [
+  'All',
+  'Cereal',
+  'Legume',
+  'Vegetable',
+  'Root and Tuber',
+];
 
 export default function OfflinePlantLibrary({ onBack }) {
   const [search, setSearch] = useState('');
   const [selectedPlant, setSelectedPlant] = useState(null);
   const [expandedSection, setExpandedSection] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const filteredPlants = plants.filter(plant => {
+  const matchesCategory =
+    selectedCategory === 'All' ||
+    plant.category === selectedCategory;
 
-  const filteredPlants = plants.filter(plant =>
-    `${plant.name} ${plant.scientific} ${plant.category}`
-      .toLowerCase()
-      .includes(search.toLowerCase().trim())
+  const searchText = [
+    plant.name,
+    plant.scientific,
+    plant.category,
+    plant.description,
+    ...plant.sections.map(section =>
+      `${section.title} ${section.details}`
+    ),
+  ].join(' ').toLowerCase();
+
+  const matchesSearch = searchText.includes(
+    search.trim().toLowerCase()
   );
+
+  return matchesCategory && matchesSearch;
+});
 
   const openPlant = plant => {
     setSelectedPlant(plant);
@@ -429,8 +452,39 @@ export default function OfflinePlantLibrary({ onBack }) {
             placeholder="Search by crop or scientific name..."
             placeholderTextColor="#91a092"
             value={search}
-            onChangeText={setSearch}
+            onChangeText={text => {
+            setSearch(text);
+            setSelectedPlant(null);
+            setExpandedSection(null);
+        }}
           />
+          <ScrollView
+  horizontal
+  showsHorizontalScrollIndicator={false}
+  style={styles.categoryScroll}
+  contentContainerStyle={styles.categoryContainer}
+>
+  {categories.map(item => (
+    <TouchableOpacity
+      key={item}
+      style={[
+        styles.categoryButton,
+        selectedCategory === item && styles.activeCategoryButton,
+      ]}
+      onPress={() => setSelectedCategory(item)}
+      activeOpacity={0.8}
+    >
+      <Text
+        style={[
+          styles.categoryButtonText,
+          selectedCategory === item && styles.activeCategoryButtonText,
+        ]}
+      >
+        {item}
+      </Text>
+    </TouchableOpacity>
+  ))}
+</ScrollView>
 
           <Text style={styles.countText}>
             {filteredPlants.length} crops available
@@ -573,40 +627,43 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   plantCard: {
-    width: '48%',
-    backgroundColor: '#ffffff',
-    borderWidth: 1,
-    borderColor: '#e0e9df',
-    borderRadius: 12,
-    padding: 12,
-    marginBottom: 12,
-  },
+   width: '48%',
+   backgroundColor: 'rgba(27, 73, 48, 0.48)',
+   borderWidth: 1,
+   borderColor: 'rgba(255, 255, 255, 0.22)',
+   borderRadius: 14,
+   padding: 12,
+   marginBottom: 12,
+},
   cardIcon: {
     fontSize: 30,
     marginBottom: 8,
   },
   cardName: {
-    color: '#1b4930',
-    fontSize: 14,
-    fontWeight: 'bold',
-  },
-  cardScientific: {
-    color: '#7a897a',
-    fontSize: 10,
-    fontStyle: 'italic',
-    marginTop: 4,
-  },
-  cardCategory: {
-    color: '#4c7555',
-    fontSize: 11,
-    marginTop: 8,
-  },
-  viewDetails: {
-    color: '#267044',
-    fontSize: 11,
-    fontWeight: 'bold',
-    marginTop: 12,
-  },
+  color: '#ffffff',
+  fontSize: 14,
+  fontWeight: 'bold',
+},
+
+cardScientific: {
+  color: '#e0eee3',
+  fontSize: 10,
+  fontStyle: 'italic',
+  marginTop: 4,
+},
+
+cardCategory: {
+  color: '#d0ebd5',
+  fontSize: 11,
+  marginTop: 8,
+},
+
+viewDetails: {
+  color: '#ffffff',
+  fontSize: 11,
+  fontWeight: 'bold',
+  marginTop: 12,
+},
   plantHero: {
     backgroundColor: '#1b4930',
     borderRadius: 14,
@@ -707,6 +764,39 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'center',
   },
+  categoryScroll: {
+  marginTop: 15,
+  marginBottom: 5,
+},
+
+categoryContainer: {
+  paddingRight: 5,
+},
+
+categoryButton: {
+  backgroundColor: 'rgba(27, 73, 48, 0.12)',
+  borderWidth: 1,
+  borderColor: 'rgba(27, 73, 48, 0.25)',
+  borderRadius: 20,
+  paddingHorizontal: 15,
+  paddingVertical: 9,
+  marginRight: 8,
+},
+
+activeCategoryButton: {
+  backgroundColor: 'rgba(27, 73, 48, 0.75)',
+  borderColor: '#1b4930',
+},
+
+categoryButtonText: {
+  color: '#1b4930',
+  fontSize: 12,
+  fontWeight: '600',
+},
+
+activeCategoryButtonText: {
+  color: '#ffffff',
+},
   footer: {
     textAlign: 'center',
     color: '#8a9a8a',

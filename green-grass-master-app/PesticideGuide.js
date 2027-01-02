@@ -202,7 +202,11 @@ export default function PesticideGuide({ onBack }) {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        <TouchableOpacity style={styles.backButton} onPress={onBack}>
+        <TouchableOpacity
+           style={styles.backButton}
+            onPress={onBack}
+             activeOpacity={0.7}
+          >
           <Text style={styles.backIcon}>‹</Text>
         </TouchableOpacity>
 
@@ -216,7 +220,10 @@ export default function PesticideGuide({ onBack }) {
           placeholder="Search products, ingredients, crops or pests"
           placeholderTextColor="#71816f"
           value={search}
-          onChangeText={setSearch}
+          onChangeText={(text) => {
+          setSearch(text);
+          setSelected(null);
+         }}
         />
 
         <ScrollView

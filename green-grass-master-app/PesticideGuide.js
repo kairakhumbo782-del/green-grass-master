@@ -251,140 +251,48 @@ export default function PesticideGuide({ onBack }) {
         
 {selected ? (
   <View style={styles.detailCard}>
-    <TouchableOpacity
-      style={styles.detailBack}
-      onPress={() => setSelected(null)}
-    >
-      <Text style={styles.detailBackText}>‹  BACK TO PRODUCTS</Text>
-    </TouchableOpacity>
-
-    <View
-      style={[
-        styles.detailBadge,
-        { backgroundColor: getCategoryColor(selected.category) },
-      ]}
-    >
-      <Text style={styles.badgeText}>{selected.category}</Text>
-    </View>
-
-    <Text style={styles.detailName}>{selected.name}</Text>
-    <Text style={styles.detailMarket}>{selected.market}</Text>
-
-    <View style={styles.activeBox}>
-      <Text style={styles.activeHeading}>ACTIVE INGREDIENTS</Text>
-      <Text style={styles.activeText}>{selected.active}</Text>
-    </View>
-
-    <Text style={styles.groupHeading}>PRODUCT INFORMATION</Text>
-
-    <DetailSection title="Manufacturer / Registration holder">
-      {selected.manufacturer}
-    </DetailSection>
-
-    <DetailSection title="Registration information">
-      {selected.registration}
-    </DetailSection>
-
-    <DetailSection title="Formulation">
-      {selected.formulation}
-    </DetailSection>
-
-    <Text style={styles.groupHeading}>CROP AND PEST INFORMATION</Text>
-
-    <DetailSection title="Crops listed on label">
-      {selected.crops}
-    </DetailSection>
-
-    <DetailSection title="Pests, diseases or weeds">
-      {selected.pests}
-    </DetailSection>
-
-    <Text style={styles.groupHeading}>APPLICATION INFORMATION</Text>
-
-    <DetailSection title="Application instructions">
-      {selected.application}
-    </DetailSection>
-
-    <DetailSection title="Withholding period">
-      {selected.withholding}
-    </DetailSection>
-
-    <View style={styles.safetyBox}>
-      <Text style={styles.safetyHeading}>⚠ SAFETY WARNINGS</Text>
-      <Text style={styles.safetyText}>{selected.safety}</Text>
-
-      <View style={styles.safetyDivider} />
-
-      <Text style={styles.safetySubheading}>PRECAUTIONS</Text>
-      <Text style={styles.safetyText}>{selected.precautions}</Text>
-    </View>
-
-    <DetailSection title="Additional label information">
-      {selected.labelNote}
-    </DetailSection>
-
-    <DetailSection title="Information source">
-      {selected.source}
-    </DetailSection>
-
-    <View style={styles.importantBox}>
-      <Text style={styles.importantHeading}>IMPORTANT NOTICE</Text>
-      <Text style={styles.importantText}>
-        This entry summarises a supplied product label. It does not
-        confirm current Malawi registration or permission to use the
-        product in Malawi. Always check the latest official registration
-        and complete current product label before purchase or use.
-      </Text>
-    </View>
-
-    <TouchableOpacity
-      style={styles.closeButton}
-      onPress={() => setSelected(null)}
-    >
-      <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
-    </TouchableOpacity>
+    {/* Keep your existing complete product detail content here */}
   </View>
 ) : (
-  // Keep your product list here from step 2.
-)}
-
-{filteredProducts.map((product) => (
-  <TouchableOpacity
-    key={product.name}
-    style={styles.productCard}
-    activeOpacity={0.85}
-    onPress={() => setSelected(product)}
-  >
-    <View style={styles.cardTopRow}>
-      <View
-        style={[
-          styles.categoryBadge,
-          { backgroundColor: getCategoryColor(product.category) },
-        ]}
-      >
-        <Text style={styles.badgeText}>{product.category}</Text>
+  filteredProducts.map((product) => (
+    <TouchableOpacity
+      key={product.name}
+      style={styles.productCard}
+      activeOpacity={0.85}
+      onPress={() => setSelected(product)}
+    >
+      <View style={styles.cardTopRow}>
+        <View
+          style={[
+            styles.categoryBadge,
+            { backgroundColor: getCategoryColor(product.category) },
+          ]}
+        >
+          <Text style={styles.badgeText}>{product.category}</Text>
+        </View>
+        <Text style={styles.cardArrow}>›</Text>
       </View>
-      <Text style={styles.cardArrow}>›</Text>
-    </View>
 
-    <Text style={styles.productName}>{product.name}</Text>
+      <Text style={styles.productName}>{product.name}</Text>
 
-    <Text style={styles.cardLabel}>ACTIVE INGREDIENTS</Text>
-    <Text style={styles.productDescription}>{product.active}</Text>
+      <Text style={styles.cardLabel}>ACTIVE INGREDIENTS</Text>
+      <Text style={styles.productDescription}>{product.active}</Text>
 
-    <View style={styles.cardDivider} />
+      <View style={styles.cardDivider} />
 
-    <Text style={styles.cardLabel}>TARGET PESTS / DISEASES / WEEDS</Text>
-    <Text style={styles.productDescription} numberOfLines={3}>
-      {product.pests}
-    </Text>
+      <Text style={styles.cardLabel}>
+        TARGET PESTS / DISEASES / WEEDS
+      </Text>
+      <Text style={styles.productDescription} numberOfLines={3}>
+        {product.pests}
+      </Text>
 
-    <Text style={styles.marketText}>{product.market}</Text>
+      <Text style={styles.marketText}>{product.market}</Text>
 
-    <Text style={styles.openText}>VIEW FULL INFORMATION →</Text>
-  </TouchableOpacity>
-))}
-
+      <Text style={styles.openText}>VIEW FULL INFORMATION →</Text>
+    </TouchableOpacity>
+  ))
+)}
 
 
         {!selected && filteredProducts.length === 0 && (

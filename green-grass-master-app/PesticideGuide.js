@@ -159,6 +159,31 @@ const products = [
 const getSearchText = (product) =>
   Object.values(product).join(' ').toLowerCase();
 
+const getCategoryColor = (category) => {
+  switch (category) {
+    case 'Insecticides':
+      return '#F5A623';
+    case 'Fungicides':
+      return '#55B8E8';
+    case 'Herbicides':
+      return '#A78BFA';
+    case 'Acaricides':
+      return '#F472B6';
+    default:
+      return '#9bdc62';
+  }
+};
+
+const DetailSection = ({ title, children, accent = false }) => (
+  <View style={styles.detailSection}>
+    <Text style={styles.sectionTitle}>{title}</Text>
+    <Text style={[styles.sectionValue, accent && styles.accentValue]}>
+      {children}
+    </Text>
+  </View>
+);
+
+
 export default function PesticideGuide({ onBack }) {
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
@@ -223,88 +248,144 @@ export default function PesticideGuide({ onBack }) {
           ))}
         </ScrollView>
 
-        {selected ? (
-          <View style={styles.detailCard}>
-            <Text style={styles.productName}>{selected.name}</Text>
-            <Text style={styles.productCategory}>{selected.category}</Text>
+        
+{selected ? (
+  <View style={styles.detailCard}>
+    <TouchableOpacity
+      style={styles.detailBack}
+      onPress={() => setSelected(null)}
+    >
+      <Text style={styles.detailBackText}>‹  BACK TO PRODUCTS</Text>
+    </TouchableOpacity>
 
-            <Text style={styles.field}>Label market</Text>
-            <Text style={styles.value}>{selected.market}</Text>
+    <View
+      style={[
+        styles.detailBadge,
+        { backgroundColor: getCategoryColor(selected.category) },
+      ]}
+    >
+      <Text style={styles.badgeText}>{selected.category}</Text>
+    </View>
 
-            <Text style={styles.field}>Manufacturer / Registration holder</Text>
-            <Text style={styles.value}>{selected.manufacturer}</Text>
+    <Text style={styles.detailName}>{selected.name}</Text>
+    <Text style={styles.detailMarket}>{selected.market}</Text>
 
-            <Text style={styles.field}>Registration information</Text>
-            <Text style={styles.value}>{selected.registration}</Text>
+    <View style={styles.activeBox}>
+      <Text style={styles.activeHeading}>ACTIVE INGREDIENTS</Text>
+      <Text style={styles.activeText}>{selected.active}</Text>
+    </View>
 
-            <Text style={styles.field}>Formulation</Text>
-            <Text style={styles.value}>{selected.formulation}</Text>
+    <Text style={styles.groupHeading}>PRODUCT INFORMATION</Text>
 
-            <Text style={styles.field}>Active ingredient(s)</Text>
-            <Text style={styles.value}>{selected.active}</Text>
+    <DetailSection title="Manufacturer / Registration holder">
+      {selected.manufacturer}
+    </DetailSection>
 
-            <Text style={styles.field}>Crops listed on label</Text>
-            <Text style={styles.value}>{selected.crops}</Text>
+    <DetailSection title="Registration information">
+      {selected.registration}
+    </DetailSection>
 
-            <Text style={styles.field}>Pests, diseases or weeds</Text>
-            <Text style={styles.value}>{selected.pests}</Text>
+    <DetailSection title="Formulation">
+      {selected.formulation}
+    </DetailSection>
 
-            <Text style={styles.field}>Application information</Text>
-            <Text style={styles.value}>{selected.application}</Text>
+    <Text style={styles.groupHeading}>CROP AND PEST INFORMATION</Text>
 
-            <Text style={styles.field}>Withholding period</Text>
-            <Text style={styles.value}>{selected.withholding}</Text>
+    <DetailSection title="Crops listed on label">
+      {selected.crops}
+    </DetailSection>
 
-            <Text style={styles.field}>Safety warnings</Text>
-            <Text style={styles.value}>{selected.safety}</Text>
+    <DetailSection title="Pests, diseases or weeds">
+      {selected.pests}
+    </DetailSection>
 
-            <Text style={styles.field}>Precautions</Text>
-            <Text style={styles.value}>{selected.precautions}</Text>
+    <Text style={styles.groupHeading}>APPLICATION INFORMATION</Text>
 
-            <Text style={styles.field}>Additional information</Text>
-            <Text style={styles.value}>{selected.labelNote}</Text>
+    <DetailSection title="Application instructions">
+      {selected.application}
+    </DetailSection>
 
-            <Text style={styles.field}>Information source</Text>
-            <Text style={styles.value}>{selected.source}</Text>
+    <DetailSection title="Withholding period">
+      {selected.withholding}
+    </DetailSection>
 
-            <Text style={styles.warning}>
-              IMPORTANT: This entry summarises a supplied product label.
-              It is not confirmation of current Malawi registration or
-              permission to use the product in Malawi. Always check the
-              latest official Malawi registration and the complete,
-              current product label before purchase or use.
-            </Text>
+    <View style={styles.safetyBox}>
+      <Text style={styles.safetyHeading}>⚠ SAFETY WARNINGS</Text>
+      <Text style={styles.safetyText}>{selected.safety}</Text>
 
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={() => setSelected(null)}
-            >
-              <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
-            </TouchableOpacity>
-          </View>
-        ) : (
-          filteredProducts.map((product) => (
-            <TouchableOpacity
-              key={product.name}
-              style={styles.productCard}
-              onPress={() => setSelected(product)}
-            >
-              <Text style={styles.productName}>{product.name}</Text>
-              <Text style={styles.productCategory}>
-                {product.category} · {product.market}
-              </Text>
-              <Text style={styles.productDescription}>
-                {product.active}
-              </Text>
-              <Text style={styles.productDescription}>
-                {product.pests}
-              </Text>
-              <Text style={styles.openText}>
-                VIEW PRODUCT DETAILS →
-              </Text>
-            </TouchableOpacity>
-          ))
-        )}
+      <View style={styles.safetyDivider} />
+
+      <Text style={styles.safetySubheading}>PRECAUTIONS</Text>
+      <Text style={styles.safetyText}>{selected.precautions}</Text>
+    </View>
+
+    <DetailSection title="Additional label information">
+      {selected.labelNote}
+    </DetailSection>
+
+    <DetailSection title="Information source">
+      {selected.source}
+    </DetailSection>
+
+    <View style={styles.importantBox}>
+      <Text style={styles.importantHeading}>IMPORTANT NOTICE</Text>
+      <Text style={styles.importantText}>
+        This entry summarises a supplied product label. It does not
+        confirm current Malawi registration or permission to use the
+        product in Malawi. Always check the latest official registration
+        and complete current product label before purchase or use.
+      </Text>
+    </View>
+
+    <TouchableOpacity
+      style={styles.closeButton}
+      onPress={() => setSelected(null)}
+    >
+      <Text style={styles.closeText}>BACK TO PRODUCTS</Text>
+    </TouchableOpacity>
+  </View>
+) : (
+  // Keep your product list here from step 2.
+)}
+
+{filteredProducts.map((product) => (
+  <TouchableOpacity
+    key={product.name}
+    style={styles.productCard}
+    activeOpacity={0.85}
+    onPress={() => setSelected(product)}
+  >
+    <View style={styles.cardTopRow}>
+      <View
+        style={[
+          styles.categoryBadge,
+          { backgroundColor: getCategoryColor(product.category) },
+        ]}
+      >
+        <Text style={styles.badgeText}>{product.category}</Text>
+      </View>
+      <Text style={styles.cardArrow}>›</Text>
+    </View>
+
+    <Text style={styles.productName}>{product.name}</Text>
+
+    <Text style={styles.cardLabel}>ACTIVE INGREDIENTS</Text>
+    <Text style={styles.productDescription}>{product.active}</Text>
+
+    <View style={styles.cardDivider} />
+
+    <Text style={styles.cardLabel}>TARGET PESTS / DISEASES / WEEDS</Text>
+    <Text style={styles.productDescription} numberOfLines={3}>
+      {product.pests}
+    </Text>
+
+    <Text style={styles.marketText}>{product.market}</Text>
+
+    <Text style={styles.openText}>VIEW FULL INFORMATION →</Text>
+  </TouchableOpacity>
+))}
+
+
 
         {!selected && filteredProducts.length === 0 && (
           <Text style={styles.empty}>
@@ -325,6 +406,7 @@ export default function PesticideGuide({ onBack }) {
   );
 }
 
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -332,16 +414,16 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 18,
-    paddingBottom: 35,
+    paddingBottom: 40,
   },
   backButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     backgroundColor: '#1b4930',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 15,
+    marginBottom: 18,
   },
   backIcon: {
     color: '#ffffff',
@@ -351,29 +433,34 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: '#ffffff',
-    fontSize: 25,
+    fontSize: 27,
     fontWeight: '900',
     textAlign: 'center',
+    letterSpacing: 1,
   },
   subtitle: {
-    color: '#d5e8d8',
+    color: '#c5ddcb',
     textAlign: 'center',
     marginVertical: 12,
+    fontSize: 13,
+    lineHeight: 20,
   },
   search: {
     backgroundColor: '#f2f8ed',
     color: '#153b22',
-    padding: 14,
-    borderRadius: 12,
-    marginVertical: 12,
+    padding: 15,
+    borderRadius: 14,
+    marginVertical: 14,
+    fontSize: 14,
   },
   categories: {
-    marginBottom: 15,
+    marginBottom: 18,
   },
   categoryButton: {
     backgroundColor: '#1b4930',
-    padding: 12,
-    borderRadius: 20,
+    paddingVertical: 11,
+    paddingHorizontal: 15,
+    borderRadius: 22,
     marginRight: 8,
   },
   activeCategory: {
@@ -382,56 +469,228 @@ const styles = StyleSheet.create({
   categoryText: {
     color: '#ffffff',
     fontWeight: 'bold',
+    fontSize: 12,
   },
   activeCategoryText: {
     color: '#12331e',
   },
   productCard: {
-    backgroundColor: 'rgba(23, 76, 45, 0.95)',
-    padding: 17,
-    borderRadius: 15,
-    marginBottom: 12,
+    backgroundColor: '#174c2d',
+    padding: 18,
+    borderRadius: 18,
+    marginBottom: 15,
     borderWidth: 1,
-    borderColor: 'rgba(200, 245, 155, 0.35)',
+    borderColor: '#326b43',
+  },
+  cardTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 13,
+  },
+  categoryBadge: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: 20,
+  },
+  badgeText: {
+    color: '#102d1b',
+    fontWeight: '900',
+    fontSize: 11,
+  },
+  cardArrow: {
+    color: '#c8f59b',
+    fontSize: 29,
+    fontWeight: 'bold',
   },
   productName: {
-    color: '#c8f59b',
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 7,
+    color: '#ffffff',
+    fontSize: 19,
+    fontWeight: '900',
+    marginBottom: 14,
   },
-  productCategory: {
+  cardLabel: {
     color: '#9bdc62',
-    fontWeight: 'bold',
-    marginBottom: 7,
-    fontSize: 12,
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 0.8,
+    marginBottom: 5,
   },
   productDescription: {
-    color: '#ffffff',
+    color: '#e7f2e9',
     fontSize: 13,
     lineHeight: 20,
-    marginTop: 4,
+    marginTop: 3,
+  },
+  cardDivider: {
+    height: 1,
+    backgroundColor: '#376b48',
+    marginVertical: 13,
+  },
+  marketText: {
+    color: '#b9d3bf',
+    fontSize: 11,
+    marginTop: 14,
   },
   openText: {
     color: '#9bdc62',
-    fontWeight: 'bold',
-    marginTop: 12,
+    fontWeight: '900',
+    marginTop: 15,
     fontSize: 12,
+    letterSpacing: 0.5,
   },
   detailCard: {
     backgroundColor: '#174c2d',
-    padding: 18,
-    borderRadius: 15,
+    padding: 17,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#326b43',
   },
-  field: {
+  detailBack: {
+    marginBottom: 20,
+    alignSelf: 'flex-start',
+  },
+  detailBackText: {
     color: '#9bdc62',
+    fontSize: 13,
     fontWeight: 'bold',
-    marginTop: 15,
-    marginBottom: 5,
   },
-  value: {
+  detailBadge: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 20,
+    marginBottom: 12,
+  },
+  detailName: {
     color: '#ffffff',
+    fontSize: 24,
+    fontWeight: '900',
+    marginBottom: 7,
+  },
+  detailMarket: {
+    color: '#b9d3bf',
+    fontSize: 12,
+    marginBottom: 18,
+  },
+  activeBox: {
+    backgroundColor: '#235b36',
+    padding: 16,
+    borderRadius: 13,
+    borderLeftWidth: 4,
+    borderLeftColor: '#9bdc62',
+    marginBottom: 20,
+  },
+  activeHeading: {
+    color: '#9bdc62',
+    fontSize: 11,
+    fontWeight: '900',
+    marginBottom: 8,
+  },
+  activeText: {
+    color: '#ffffff',
+    fontSize: 15,
+    fontWeight: 'bold',
+    lineHeight: 23,
+  },
+  groupHeading: {
+    color: '#9bdc62',
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 1,
+    marginTop: 19,
+    marginBottom: 8,
+    paddingBottom: 9,
+    borderBottomWidth: 1,
+    borderBottomColor: '#376b48',
+  },
+  detailSection: {
+    backgroundColor: '#1b5432',
+    padding: 13,
+    borderRadius: 11,
+    marginTop: 8,
+  },
+  sectionTitle: {
+    color: '#a9df7d',
+    fontWeight: 'bold',
+    fontSize: 12,
+    marginBottom: 7,
+  },
+  sectionValue: {
+    color: '#ffffff',
+    fontSize: 13,
     lineHeight: 21,
+  },
+  accentValue: {
+    color: '#c8f59b',
+    fontWeight: 'bold',
+  },
+  safetyBox: {
+    backgroundColor: '#503b20',
+    padding: 16,
+    borderRadius: 13,
+    borderWidth: 1,
+    borderColor: '#a47b37',
+    marginTop: 20,
+  },
+  safetyHeading: {
+    color: '#ffd27a',
+    fontSize: 14,
+    fontWeight: '900',
+    marginBottom: 12,
+  },
+  safetySubheading: {
+    color: '#ffd27a',
+    fontSize: 12,
+    fontWeight: '900',
+    marginBottom: 8,
+  },
+  safetyText: {
+    color: '#fff3d8',
+    fontSize: 13,
+    lineHeight: 21,
+  },
+  safetyDivider: {
+    height: 1,
+    backgroundColor: '#8b6939',
+    marginVertical: 14,
+  },
+  importantBox: {
+    backgroundColor: '#3c3020',
+    borderWidth: 1,
+    borderColor: '#a47b37',
+    padding: 15,
+    borderRadius: 12,
+    marginTop: 20,
+  },
+  importantHeading: {
+    color: '#ffd27a',
+    fontWeight: '900',
+    fontSize: 12,
+    marginBottom: 8,
+  },
+  importantText: {
+    color: '#fff3d8',
+    fontSize: 12,
+    lineHeight: 20,
+  },
+  closeButton: {
+    backgroundColor: '#9bdc62',
+    padding: 15,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 20,
+  },
+  closeText: {
+    color: '#12331e',
+    fontWeight: '900',
+    fontSize: 13,
+  },
+  empty: {
+    color: '#ffffff',
+    textAlign: 'center',
+    marginTop: 25,
   },
   warning: {
     color: '#ffe6a3',
@@ -441,22 +700,6 @@ const styles = StyleSheet.create({
     marginTop: 18,
     lineHeight: 20,
     fontSize: 12,
-  },
-  closeButton: {
-    backgroundColor: '#9bdc62',
-    padding: 13,
-    borderRadius: 10,
-    alignItems: 'center',
-    marginTop: 15,
-  },
-  closeText: {
-    color: '#12331e',
-    fontWeight: 'bold',
-  },
-  empty: {
-    color: '#ffffff',
-    textAlign: 'center',
-    marginTop: 25,
   },
   footer: {
     color: '#ffffff',
